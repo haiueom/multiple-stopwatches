@@ -18,9 +18,9 @@ export default function App() {
 
   useEffect(() => {
     if (!running) return;
-    const t = setInterval(() => setNow(Date.now()), 50);
+    const t = setInterval(() => setNow(Date.now()), tenths ? 50 : 100);
     return () => clearInterval(t);
-  }, [running]);
+  }, [running, tenths]);
 
   const patch = (id: string, fn: (w: Watch) => Watch) =>
     setWatches((ws) => ws.map((w) => (w.id === id ? fn(w) : w)));
@@ -51,9 +51,20 @@ export default function App() {
   const resetAll = () =>
     setWatches((ws) => ws.map((w) => ({ ...w, running: false, startedAt: 0, accumulated: 0 })));
 
+  const nextLabel = (ws: Watch[]) => {
+    const used = new Set(
+      ws.map((w) => Number(w.label.match(/^Stopwatch (\d+)$/)?.[1])).filter(Number.isFinite),
+    );
+    let n = 1;
+    while (used.has(n)) n++;
+    return `Stopwatch ${n}`;
+  };
+
   const add = () =>
     setWatches((ws) =>
-      ws.length < MAX_WATCHES ? [...ws, { ...newWatch(ws.length + 1), refId: ws[0]?.id ?? null }] : ws,
+      ws.length < MAX_WATCHES
+        ? [...ws, { ...newWatch(0), label: nextLabel(ws), refId: ws[0]?.id ?? null }]
+        : ws,
     );
 
   const removeAll = () => setWatches([newWatch(1)]);
@@ -89,7 +100,9 @@ export default function App() {
       <section className="grid">
         {watches.map((w) => {
           const ref = w.refId ? watches.find((x) => x.id === w.refId && x.id !== w.id) : undefined;
-          const diff = ref && w.running && ref.running ? elapsed(w, now) - elapsed(ref, now) : null;
+          const started = (x: Watch) => x.accumulated > 0 || x.running;
+          const diff =
+            ref && started(w) && started(ref) ? elapsed(w, now) - elapsed(ref, now) : null;
           return (
             <article key={w.id} className={w.running ? "card live" : "card"}>
               <div className="head">
