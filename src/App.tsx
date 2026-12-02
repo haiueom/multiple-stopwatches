@@ -22,6 +22,34 @@ export default function App() {
     return () => clearInterval(t);
   }, [running, tenths]);
 
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "SELECT" ||
+          target.tagName === "TEXTAREA" ||
+          target.isContentEditable)
+      )
+        return;
+      const n = Number(e.key);
+      if (!Number.isInteger(n) || n < 1 || n > 9) return;
+      const id = watches[n - 1]?.id;
+      if (id) toggle(id);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [watches]);
+
+  const toggle = (id: string) =>
+    patch(id, (w) =>
+      w.running
+        ? { ...w, running: false, accumulated: elapsed(w, Date.now()) }
+        : { ...w, running: true, startedAt: Date.now() },
+    );
+
   const patch = (id: string, fn: (w: Watch) => Watch) =>
     setWatches((ws) => ws.map((w) => (w.id === id ? fn(w) : w)));
 
@@ -106,6 +134,7 @@ export default function App() {
           return (
             <article key={w.id} className={w.running ? "card live" : "card"}>
               <div className="head">
+                <span className="key">{watches.indexOf(w) + 1}</span>
                 <input
                   className="label"
                   value={w.label}
@@ -157,6 +186,8 @@ export default function App() {
           );
         })}
       </section>
+
+      <p className="hint">Keys 1–9: start/stop the matching stopwatch</p>
     </main>
   );
 }
