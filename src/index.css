@@ -16,9 +16,18 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: radial-gradient(1200px 600px at 50% -10%, #16202c 0%, var(--bg) 60%);
+  background: var(--bg);
   color: var(--text);
   font: 15px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(1200px 600px at 50% -10%, #16202c 0%, transparent 60%);
+  pointer-events: none;
 }
 
 main {
@@ -40,8 +49,7 @@ header {
   z-index: 2;
   margin: -28px -20px 22px;
   padding: 22px 20px 16px;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(10px);
+  background: transparent;
   border-bottom: 1px solid var(--line);
 }
 
