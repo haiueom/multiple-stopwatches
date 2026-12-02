@@ -1,0 +1,33 @@
+{
+  "name": "multiple-stopwatches",
+  "private": true,
+  "version": "1.0.0",
+  "license": "MIT",
+  "homepage": "https://multiple-stopwatches.haiueom.workers.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/haiueom/multiple-stopwatches.git"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "wrangler deploy",
+    "test": "node src/timer.test.ts"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.70.2",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "wrangler": "^4.170.0"
+  }
+}
