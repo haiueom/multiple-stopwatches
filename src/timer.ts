@@ -1,5 +1,5 @@
 export const MIN_WATCHES = 1;
-export const MAX_WATCHES = 10;
+export const MAX_WATCHES = 9;
 
 export type Watch = {
   id: string;

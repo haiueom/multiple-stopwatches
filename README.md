@@ -5,7 +5,7 @@ Multiple stopwatches in one page. Runs entirely in the browser, no backend, no p
 ## Features
 
 - Start / stop / reset a single stopwatch or all of them at once
-- 1 to 10 stopwatches, added and removed individually
+- 1 to 9 stopwatches, added and removed individually
 - Toggle tenths (0.1s) precision on or off
 - Compare any stopwatch live against another one
 - Drift-free timing: elapsed time is computed from timestamps, not tick counting
